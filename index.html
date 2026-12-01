@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Futbol Menejer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#070d1f;--bg2:#101a3a;--card:#16224a;--acc:#ffc93c;--gem:#38d9ff;--green:#22c55e;--txt:#fff;--mut:#8fa3cf;--line:#26366b}
+body{font-family:system-ui,Arial,sans-serif;background:radial-gradient(circle at 50% -10%,#1b2d6b,var(--bg) 60%);color:var(--txt);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#0a1330cc;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.club{display:flex;align-items:center;gap:10px;cursor:pointer}
+.badge{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#0b1230;font-size:20px;transform:rotate(-4deg);box-shadow:0 3px 10px #0008}
+.club b{display:block;font-size:15px}.club small{color:var(--mut);font-size:12px}
+.cur{display:flex;gap:8px}
+.pill{background:#050a1c;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3a0,#e0a800);border:2px solid #b27f00;display:inline-block}
+.gem{width:16px;height:16px;background:linear-gradient(135deg,#bff8ff,#16a3d8);clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%);display:inline-block}
+main{flex:1;overflow-y:auto;padding:14px;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+nav{display:flex;background:#050a1c;border-top:1px solid var(--line)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:9px 2px;font-size:11px;cursor:pointer}
+nav button span{display:block;font-size:20px;margin-bottom:2px}
+nav button.on{color:var(--acc);background:linear-gradient(#0000,#ffc93c18)}
+h2{margin:4px 0 12px;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.btn{background:linear-gradient(var(--green),#15803d);border:0;color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #0a4a22}
+.btn.y{background:linear-gradient(var(--acc),#e09a00);color:#10183a;box-shadow:0 3px 0 #8a5e00}
+.btn.s{padding:7px 12px;font-size:13px}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{background:#101a3a;border:1px solid var(--line);color:#fff;padding:7px 14px;border-radius:20px;cursor:pointer;font-size:13px}
+.tabs button.on{background:var(--acc);color:#10183a;font-weight:800}
+.big{font-size:42px;text-align:center;margin:6px 0}
+.bar{height:8px;background:#050a1c;border-radius:4px;overflow:hidden;margin:6px 0}
+.bar div{height:100%;background:linear-gradient(90deg,var(--green),var(--acc))}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#000d;border:1px solid var(--acc);padding:10px 18px;border-radius:20px;z-index:99;font-size:14px;text-align:center}
+.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:50;padding:20px}
+.modal .box{background:var(--bg2);border:2px solid var(--acc);border-radius:18px;padding:22px;max-width:380px;width:100%;text-align:center;animation:pop .35s}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.modal .box p{margin:10px 0 16px;color:var(--mut)}
+select,input{background:#050a1c;color:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;width:100%}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl td,.tbl th{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line)}.tbl td:nth-child(2){text-align:left}.me td{color:var(--acc);font-weight:800}
+
+/* O'yinchi kartasi */
+.fc{position:relative;aspect-ratio:3/4.1;border-radius:14px 14px 30px 30px;padding:8px;color:#1a1200;overflow:hidden;box-shadow:0 6px 14px #0009;transition:transform .2s}
+.fc:hover{transform:translateY(-3px) rotate(-1deg)}
+.fc.bronze{background:linear-gradient(150deg,#e0a46c,#8a5326 70%,#c58a52)}
+.fc.silver{background:linear-gradient(150deg,#f2f5fa,#8e9bb0 70%,#d5dce8)}
+.fc.gold{background:linear-gradient(150deg,#fff1a1,#d49a00 70%,#ffe066)}
+.fc.elite{background:linear-gradient(150deg,#7df9ff,#6a2cff 55%,#ff4fd8);color:#fff}
+.fc:before{content:"";position:absolute;inset:4px;border:1px solid #ffffff88;border-radius:11px 11px 26px 26px;pointer-events:none}
+.fc.elite:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 30%,#fff6 50%,#0000 70%);background-size:250% 100%;animation:shine 3s infinite}
+@keyframes shine{from{background-position:150% 0}to{background-position:-50% 0}}
+.fc .o{font-size:26px;font-weight:900;line-height:1}
+.fc .p{font-size:11px;font-weight:800;letter-spacing:1px}
+.fc .av{width:62%;aspect-ratio:1;margin:2px auto 0;position:relative}
+.av i{position:absolute;left:50%;transform:translateX(-50%)}
+.av .h{top:6%;width:42%;height:42%;border-radius:50%;background:#f1c9a0;border:2px solid #0004}
+.av .b{bottom:0;width:80%;height:46%;border-radius:50% 50% 0 0;background:var(--kit);border:2px solid #0004}
+.fc .n{text-align:center;font-weight:900;font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc .st{display:flex;justify-content:space-around;font-size:9px;font-weight:800;margin-top:3px}
+.cw .act{display:flex;gap:4px;margin-top:6px}
+.cw .act .btn{flex:1;padding:6px 2px;font-size:12px}
+.cw.sel .fc{outline:3px solid var(--acc)}
+
+/* Maydon */
+.pitch{background:repeating-linear-gradient(#228a45 0 40px,#2a9a50 40px 80px);border:3px solid #fff;border-radius:12px;position:relative;height:440px;margin-bottom:12px;overflow:hidden}
+.pitch:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #ffffffaa}
+.pitch:after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;border:2px solid #ffffffaa;border-radius:50%;transform:translate(-50%,-50%)}
+.pl{position:absolute;transform:translate(-50%,-50%);text-align:center;width:66px;cursor:pointer;z-index:2}
+.pl i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 2px;border-radius:50%;background:var(--kit);border:2px solid #fff;font-style:normal;font-weight:900;font-size:13px;box-shadow:0 3px 6px #0006}
+.pl.GK i{background:#f59e0b;color:#222}
+.pl small{font-size:10px;background:#000a;border-radius:4px;padding:1px 4px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl.t i{outline:3px solid var(--acc)}
+
+/* Do'kon */
+.item{text-align:center;position:relative}
+.price{display:inline-flex;align-items:center;gap:5px;background:#050a1c;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:800;margin:6px 0}
+.price s{opacity:.6}
+.free{color:var(--green);font-weight:900}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat div{background:#0b1332;border-radius:10px;padding:10px}.stat b{display:block;font-size:20px;color:var(--acc)}
+.ach{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ach.lock{opacity:.4}
+#welcome{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 20%,#27409a,#070d1f 70%);display:grid;place-items:center;padding:24px}
+#welcome .w{max-width:360px;width:100%;text-align:center}
+#welcome h1{font-size:30px;margin:10px 0 4px}
+#welcome p{color:var(--mut);margin-bottom:18px}
+</style>
+</head>
+<body>
+<div id="welcome" style="display:none"><div class="w">
+  <div class="big" style="font-size:70px">⚽</div><h1>Futbol Menejer</h1><p>Profil yarating. Ma'lumotlar faqat shu qurilmada saqlanadi.</p>
+  <input id="pn" placeholder="Ismingiz" maxlength="16"><br><br>
+  <input id="cn0" placeholder="Klub nomi" maxlength="18"><br><br>
+  <button class="btn y" style="width:100%" onclick="start()">Boshlash</button>
+</div></div>
+<header>
+  <div class="club" onclick="go('profile')"><div class="badge" id="badge">F</div><div><b id="clubName"></b><small id="divName"></small></div></div>
+  <div class="cur"><div class="pill"><span class="coin"></span>∞</div><div class="pill"><span class="gem"></span>∞</div></div>
+</header>
+<main id="view"></main>
+<nav id="nav"></nav>
+
+<script>
+const FN=["Ali","Bek","Jon","Leo","Marko","Karim","Omar","Rafa","Timur","Sami","Luka","Diego","Yusuf","Nuri","Pablo","Erik","Ravil","Davron","Zafar","Idris","Tomas","Ivan","Mateo","Hugo"];
+const LN=["Rossi","Karimov","Silva","Novak","Berg","Costa","Ahmed","Petrov","Moreau","Duran","Kane","Ortiz","Volkov","Santos","Reyes","Lund","Yilmaz","Horvat","Bianchi","Okoro","Tanaka","Weber","Ramos","Nasri"];
+const POS=["GK","DF","DF","DF","DF","MF","MF","MF","FW","FW","FW"];
+const FORM={"4-3-3":[["GK",50,92],["DF",15,72],["DF",38,76],["DF",62,76],["DF",85,72],["MF",28,52],["MF",50,56],["MF",72,52],["FW",20,24],["FW",50,16],["FW",80,24]],
+"4-4-2":[["GK",50,92],["DF",15,72],["DF",38,76],["DF",62,76],["DF",85,72],["MF",15,50],["MF",38,54],["MF",62,54],["MF",85,50],["FW",38,20],["FW",62,20]],
+"3-5-2":[["GK",50,92],["DF",25,74],["DF",50,78],["DF",75,74],["MF",10,50],["MF",30,54],["MF",50,46],["MF",70,54],["MF",90,50],["FW",38,20],["FW",62,20]]};
+const KITS=[["#e63946","Qizil"],["#1d7cf2","Ko'k"],["#22c55e","Yashil"],["#9b59b6","Binafsha"],["#f39c12","To'q sariq"],["#e8edf5","Oq"],["#111827","Qora"],["#ec4899","Pushti"]];
+const KITP=[0,0,200,300,300,400,500,600];
+const DIVS=["6-divizion","5-divizion","4-divizion","3-divizion","2-divizion","1-divizion","Elita"];
+const STAD=[["Kichik maydon",0],["Shahar stadioni",800],["Milliy arena",2500],["Mega stadion",6000]];
+const PACKS=[["Bronza paket",62,74,300,"🥉"],["Kumush paket",72,84,900,"🥈"],["Oltin paket",80,90,2200,"🥇"],["Elita paket",88,97,5500,"💎"]];
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[R(0,a.length-1)];
+let uid=1,S;
+const tier=o=>o>=88?"elite":o>=78?"gold":o>=68?"silver":"bronze";
+const worth=o=>Math.round(Math.pow(o/50,6)*40/10)*10;
+function mk(pos,min,max){const o=R(min,max);return{id:uid++,name:pick(FN)+" "+pick(LN),pos,ovr:o,age:R(18,34),a:R(Math.max(30,o-8),Math.min(99,o+6)),b:R(Math.max(30,o-8),Math.min(99,o+6)),c:R(Math.max(30,o-8),Math.min(99,o+6))}}
+function fresh(name,club){uid=1;const sq=POS.map(p=>mk(p,55,68));["GK","DF","DF","MF","MF","FW"].forEach(p=>sq.push(mk(p,50,62)));
+ return{name:name||"Menejer",club:club||"Mening Klubim",form:"4-3-3",kit:0,squad:sq,xi:sq.slice(0,11).map(p=>p.id),stad:0,coach:1,xp:0,packs:0,bought:0,W:0,D:0,L:0,div:0,market:null,sel:null,tab:"home",sub:"",log:[],ach:{},uid:100,made:false}}
+function load(){try{const s=localStorage.getItem("fm2");if(s){S=JSON.parse(s);uid=S.uid||100;return}}catch(e){}S=fresh()}
+function save(){S.uid=uid;try{localStorage.setItem("fm2",JSON.stringify(S))}catch(e){}}
+function start(){const n=document.getElementById("pn").value.trim(),c=document.getElementById("cn0").value.trim();S=fresh(n,c);S.made=true;document.getElementById("welcome").style.display="none";beep(600);render()}
+
+let AC;function beep(f=500,d=.12){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="triangle";g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+function modal(ic,title,txt,btn="OK",cb){const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="box"><div class="big">${ic}</div><h2>${title}</h2><p>${txt}</p><button class="btn y">${btn}</button></div>`;m.querySelector("button").onclick=()=>{m.remove();cb&&cb()};document.body.appendChild(m)}
+function xp(n){S.xp+=n}
+const lvl=()=>Math.floor(S.xp/100)+1;
+
+const NAV=[["home","🏠","Asosiy"],["squad","👕","Jamoa"],["transfer","🔄","Transfer"],["shop","🛒","Do'kon"],["club","🏟️","Klub"],["league","🏆","Liga"],["profile","👤","Profil"]];
+function go(t){S.tab=t;S.sub="";S.sel=null;beep(420,.06);render()}
+function team(){return S.xi.map(id=>S.squad.find(p=>p.id==id)).filter(Boolean)}
+function rating(){const t=team();return t.length?Math.round(t.reduce((a,p)=>a+p.ovr,0)/t.length):0}
+function checkAch(){const A={first:S.bought>=1,pack:S.packs>=3,sq:S.squad.length>=25,star:S.squad.some(p=>p.ovr>=90),stad:S.stad>=3,rate:rating()>=80};Object.keys(A).forEach(k=>{if(A[k]&&!S.ach[k]){S.ach[k]=1;xp(50);setTimeout(()=>toast("🏅 Yutuq ochildi!"),500)}})}
+function render(){checkAch();document.getElementById("clubName").textContent=S.club;document.getElementById("divName").textContent=DIVS[S.div]+" · "+lvl()+"-daraja";
+ const b=document.getElementById("badge");b.textContent=S.club[0].toUpperCase();b.style.background=`linear-gradient(135deg,${KITS[S.kit][0]},#ffc93c)`;
+ document.getElementById("nav").innerHTML=NAV.map(n=>`<button class="${S.tab==n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join("");
+ document.getElementById("view").innerHTML=({home,squad,transfer,shop,club,league,profile})[S.tab]();
+ document.getElementById("view").style.setProperty("--kit",KITS[S.kit][0]);document.body.style.setProperty("--kit",KITS[S.kit][0]);save()}
+
+function card(p){return `<div class="fc ${tier(p.ovr)}" style="--kit:${KITS[S.kit][0]}"><div class="row" style="align-items:flex-start"><div><div class="o">${p.ovr}</div><div class="p">${p.pos}</div></div><div class="p">${p.age}y</div></div>
+<div class="av"><i class="h"></i><i class="b"></i></div><div class="n">${p.name}</div>
+<div class="st"><span>TEZ ${p.a}</span><span>URISH ${p.b}</span><span>HIMOYA ${p.c}</span></div></div>`}
+
+function home(){const last=S.log[0]?`<p style="color:var(--mut);margin-top:8px">${S.log[0]}</p>`:"";
+ return `<div class="card" style="text-align:center;background:linear-gradient(160deg,#1f3a8a,#16224a)"><div class="big">⚽</div><h2>${S.club}</h2>
+ <p style="color:var(--mut)">Reyting: <b style="color:var(--acc)">${rating()}</b> · Sxema: ${S.form}</p><div class="bar"><div style="width:${rating()}%"></div></div><br>
+ <button class="btn" style="width:100%;font-size:18px" onclick="modal('🚧','O\\'yin mavjud emas','Bu versiyada uchrashuvlar o\\'ynalmaydi. Qolgan bo\\'limlar to\\'liq ishlaydi.')">▶ O'YIN</button>${last}</div>
+ <div class="grid"><button class="btn y" onclick="go('squad')">👕 Jamoa</button><button class="btn y" onclick="go('transfer')">🔄 Transfer</button><button class="btn y" onclick="go('shop')">🛒 Do'kon</button><button class="btn y" onclick="go('profile')">👤 Profil</button></div><br>
+ <div class="card"><b>🎁 Kunlik sovg'a</b><br><small style="color:var(--mut)">Har bosganda yangi o'yinchi</small><br><br><button class="btn s" onclick="daily()">Olish</button></div>`}
+function daily(){openPack(60,80)}
+
+function squad(){const f=FORM[S.form],t=S.xi;
+ const spots=f.map((s,i)=>{const p=S.squad.find(x=>x.id==t[i]);return `<div class="pl ${s[0]} ${S.sel===i?'t':''}" style="left:${s[1]}%;top:${s[2]}%" onclick="pickSlot(${i})"><i>${p?p.ovr:"?"}</i><small>${p?p.name.split(" ")[1]:"—"}</small></div>`}).join("");
+ const bench=S.squad.filter(p=>!t.includes(p.id));
+ return `<h2>Jamoa</h2><div class="row" style="margin-bottom:10px"><select onchange="S.form=this.value;render()">${Object.keys(FORM).map(k=>`<option ${k==S.form?'selected':''}>${k}</option>`).join("")}</select><button class="btn s y" onclick="autoPick()">Avto</button></div>
+ <div class="pitch">${spots}</div>${S.sel!=null?`<div class="card" style="border-color:var(--acc)">Endi zaxiradan o'yinchi tanlang 👇</div>`:""}
+ <h2>Zaxira (${bench.length})</h2><div class="grid">${bench.map(p=>`<div class="cw">${card(p)}<div class="act"><button class="btn s" onclick="swapIn(${p.id})">Qo'yish</button><button class="btn s y" onclick="train(${p.id})">⬆</button></div></div>`).join("")}</div>`}
+function pickSlot(i){S.sel=i;render();toast("Zaxiradan o'yinchi tanlang")}
+function swapIn(id){if(S.sel==null){toast("Avval maydondagi o'rinni bosing");return}S.xi[S.sel]=id;S.sel=null;beep(700);render()}
+function autoPick(){const used=new Set();S.xi=FORM[S.form].map(s=>{const c=S.squad.filter(p=>p.pos==s[0]&&!used.has(p.id)).sort((a,b)=>b.ovr-a.ovr)[0]||S.squad.filter(p=>!used.has(p.id)).sort((a,b)=>b.ovr-a.ovr)[0];used.add(c.id);return c.id});beep(700);render();toast("Eng kuchli tarkib")}
+function train(id){const p=S.squad.find(x=>x.id==id);if(p.ovr>=99){toast("Maksimal");return}p.ovr++;xp(5);beep(800);render();toast(p.name+" → "+p.ovr)}
+
+function genMarket(){return Array.from({length:12},()=>mk(pick(["GK","DF","DF","MF","MF","FW","FW"]),65,92))}
+function transfer(){if(!S.market)S.market=genMarket();const sell=S.squad.filter(p=>!S.xi.includes(p.id));
+ return `<h2>Transfer bozori</h2><div class="tabs"><button class="${S.sub!='sell'?'on':''}" onclick="S.sub='';render()">Sotib olish</button><button class="${S.sub=='sell'?'on':''}" onclick="S.sub='sell';render()">Sotish</button><button onclick="S.market=genMarket();render()">🔄 Yangilash</button></div>
+ <div class="grid">${S.sub=='sell'?(sell.length?sell.map(p=>`<div class="cw">${card(p)}<div class="act"><button class="btn s y" onclick="sellP(${p.id})">Sotish</button></div></div>`).join(""):"<p>Zaxira yo'q</p>"):
+ S.market.map(p=>`<div class="cw">${card(p)}<div class="price"><span class="coin" style="width:12px;height:12px"></span><s>${worth(p.ovr)}</s> <span class="free">BEPUL</span></div><div class="act"><button class="btn s" onclick="buyP(${p.id})">Sotib olish</button></div></div>`).join("")}</div>`}
+function buyP(id){const i=S.market.findIndex(p=>p.id==id),p=S.market.splice(i,1)[0];S.squad.push(p);S.bought++;xp(10);beep(900);render();toast(p.name+" qo'shildi!")}
+function sellP(id){S.squad=S.squad.filter(p=>p.id!=id);render();toast("Sotildi")}
+
+function shop(){const sub=S.sub||"packs";
+ const tabs=`<div class="tabs">${[["packs","🎁 Paketlar"],["kits","👕 Forma"],["items","⭐ Bonuslar"]].map(t=>`<button class="${sub==t[0]?'on':''}" onclick="S.sub='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`;
+ const pr=n=>`<div class="price"><span class="gem"></span><s>${n}</s> <span class="free">BEPUL</span></div>`;
+ if(sub=="packs")return `<h2>Do'kon</h2>${tabs}<div class="grid">${PACKS.map(p=>`<div class="card item"><div class="big">${p[4]}</div><b>${p[0]}</b><br><small style="color:var(--mut)">${p[1]}-${p[2]} reyting</small><br>${pr(p[3])}<br><button class="btn s" onclick="openPack(${p[1]},${p[2]})">Ochish</button></div>`).join("")}</div>`;
+ if(sub=="kits")return `<h2>Do'kon</h2>${tabs}<div class="grid">${KITS.map((k,i)=>`<div class="card item"><div style="width:60px;height:60px;border-radius:14px;margin:0 auto 8px;background:${k[0]};border:2px solid #fff4"></div><b>${k[1]}</b><br>${KITP[i]?pr(KITP[i]):""}<br><button class="btn s ${S.kit==i?'y':''}" onclick="S.kit=${i};beep(650);render()">${S.kit==i?"Tanlangan":"Tanlash"}</button></div>`).join("")}</div>`;
+ return `<h2>Do'kon</h2>${tabs}<div class="grid"><div class="card item"><div class="big">⚡</div><b>Hamma +1</b><br><small style="color:var(--mut)">Butun jamoa</small><br>${pr(1500)}<br><button class="btn s" onclick="S.squad.forEach(p=>p.ovr=Math.min(99,p.ovr+1));xp(20);beep(800);render();toast('Hamma +1')">Olish</button></div>
+ <div class="card item"><div class="big">🧢</div><b>Murabbiy (${S.coach})</b><br><small style="color:var(--mut)">Yangi daraja</small><br>${pr(1000*S.coach)}<br><button class="btn s" onclick="S.coach++;xp(15);beep(800);render()">Yangilash</button></div></div>`}
+function openPack(a,b){const p=mk(pick(["GK","DF","MF","FW"]),a,b);S.squad.push(p);S.packs++;xp(15);beep(500);setTimeout(()=>beep(800),150);setTimeout(()=>beep(1100),300);
+ const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="box"><h2 style="margin-bottom:14px">🎉 Yangi o'yinchi!</h2><div style="width:160px;margin:auto">${card(p)}</div><br><button class="btn y">Ajoyib!</button></div>`;
+ m.querySelector("button").onclick=()=>{m.remove();render()};document.body.appendChild(m)}
+
+function club(){return `<h2>Klub</h2>
+ <div class="card"><b>Klub nomi</b><br><br><div class="row"><input id="cn" value="${S.club}" maxlength="18"><button class="btn s" onclick="S.club=document.getElementById('cn').value||'Klub';render();toast('Saqlandi')">OK</button></div></div>
+ <div class="card"><div class="row"><div><b>🏟️ Stadion</b><br><small style="color:var(--mut)">${STAD[S.stad][0]} (${S.stad+1}/${STAD.length})</small></div>${S.stad<STAD.length-1?`<div style="text-align:right"><div class="price"><span class="coin" style="width:12px;height:12px"></span><s>${STAD[S.stad+1][1]}</s> <span class="free">BEPUL</span></div><br><button class="btn s" onclick="S.stad++;xp(30);beep(900);render();toast('Stadion yangilandi')">Yangilash</button></div>`:`<b style="color:var(--acc)">MAX</b>`}</div>
+ <div style="margin-top:10px;height:70px;border-radius:10px;background:linear-gradient(#1b3b7a,#0b1332);position:relative;overflow:hidden">${Array.from({length:S.stad*4+3},(_,i)=>`<span style="position:absolute;bottom:0;left:${i*(100/(S.stad*4+3))}%;width:${90/(S.stad*4+3)}%;height:${30+((i*37)%35)}px;background:var(--kit);opacity:.8;border-radius:4px 4px 0 0"></span>`).join("")}</div></div>
+ <div class="card"><div class="row"><div><b>🧢 Murabbiy</b><br><small style="color:var(--mut)">Daraja ${S.coach}</small></div><button class="btn s" onclick="S.coach++;render()">Yangilash</button></div></div>
+ <div class="card"><button class="btn" style="background:#b91c1c;box-shadow:none" onclick="if(confirm('Hamma narsa o\\'chadi. Davom etamizmi?')){localStorage.removeItem('fm2');location.reload()}">Qaytadan boshlash</button></div>`}
+
+function league(){const names=["Real Orol","FK Registon","Atletik Nur","Sporting Amu","Dinamo Chorsu","Olimp Xiva","Karvon SC","Tulpor FK"];
+ const rows=names.map(n=>({n,pts:R(4,20)})).concat([{n:S.club,pts:S.W*3+S.D,me:1}]).sort((a,b)=>b.pts-a.pts);
+ return `<h2>Liga — ${DIVS[S.div]}</h2><div class="card"><table class="tbl"><tr><th>#</th><th>Jamoa</th><th>Ochko</th></tr>${rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}</td><td>${r.n}</td><td>${r.pts}</td></tr>`).join("")}</table></div><div class="card"><small style="color:var(--mut)">Uchrashuvlar o'ynalmaydi, jadval namunaviy.</small></div>`}
+
+const ACH=[["first","🛒","Birinchi transfer"],["pack","🎁","3 ta paket och"],["sq","👥","25 o'yinchi to'pla"],["star","⭐","90+ reytingli futbolchi"],["stad","🏟️","Mega stadion"],["rate","📈","Jamoa reytingi 80+"]];
+function profile(){const bestP=[...S.squad].sort((a,b)=>b.ovr-a.ovr)[0];
+ return `<h2>Profil</h2><div class="card" style="text-align:center"><div class="badge" style="margin:0 auto 8px;width:70px;height:70px;font-size:32px;background:linear-gradient(135deg,${KITS[S.kit][0]},#ffc93c)">${S.name[0].toUpperCase()}</div><b style="font-size:18px">${S.name}</b><br><small style="color:var(--mut)">${S.club}</small>
+ <p style="margin-top:10px">${lvl()}-daraja</p><div class="bar"><div style="width:${S.xp%100}%"></div></div></div>
+ <div class="card"><div class="stat"><div><b>${S.squad.length}</b>O'yinchi</div><div><b>${rating()}</b>Reyting</div><div><b>${S.packs}</b>Paket</div></div></div>
+ <div class="card"><b>Eng yaxshi o'yinchi</b><br><br><div style="width:150px;margin:auto">${card(bestP)}</div></div>
+ <div class="card"><b>Yutuqlar</b>${ACH.map(a=>`<div class="ach ${S.ach[a[0]]?'':'lock'}"><span style="font-size:24px">${a[1]}</span><span>${a[2]}</span><span style="margin-left:auto">${S.ach[a[0]]?"✅":"🔒"}</span></div>`).join("")}</div>`}
+
+load();
+if(!S.made&&!localStorage.getItem("fm2")){document.getElementById("welcome").style.display="grid"}
+render();
+</script>
+</body>
+</html>
